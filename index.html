@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION 2.8 (27.11.2026): Titelseite peppiger: erste Headline-Zeile in Rot, Quiz-Motiv (Frage-Kasten und Antwortkaesten A-D mit richtiger Antwort) rechts bzw. als Kaestchenreihe auf dem Handy, Start-Button mit rotem Pfeilkasten, groessere Headline. -->
 <!-- VERSION 2.7 (27.11.2026): Titelseite streng nach Marke Hamburg (Headline in weissen Kaesten in HamburgSans Bold, blaues Motiv, eckig, ohne Schatten/Verlaeufe, roter Schiffsbug des Abbinders auf der Kante) und passt ohne Scrollen auf eine Bildschirmseite (Desktop und Handy; Skript passt Schriftgroesse an, Kopf und Fuss kompakter). -->
 <!-- VERSION 2.6 (27.11.2026): Titelseite: Einleitung als Titelblatt mit blauer Motivflaeche, grossem Titel, dunkelblauem Fond und rotem Hamburger Schiffsbug (Marke Hamburg); keine neuen Uebersetzungstexte noetig (nutzt center/dept). -->
 <!-- VERSION 2.5 (08.10.2026): Einleitung: Text unter "Mehr erfahren" nennt jetzt Untersuchung von Kontaktpersonen, Fragebogen fuer Kontaktpersonen und allgemeine Informationen inkl. FAQ (41 Sprachen). -->
@@ -607,8 +608,22 @@ body:has(#startScreen.is-visible){background:#fff}
     </section>
 
     <section class="card intro-card" id="introScreen" aria-live="polite">
+      <div class="intro-art" aria-hidden="true">
+        <svg viewBox="0 0 300 462" focusable="false">
+          <rect x="70" y="0" width="160" height="190" fill="#fff"/>
+          <text x="150" y="150" text-anchor="middle" font-size="168" fill="#e10019" style="font-family:HamburgSans,Arial,sans-serif;font-weight:700">?</text>
+          <g style="font-family:HamburgSans,Arial,sans-serif;font-weight:700;font-size:30px" text-anchor="middle">
+            <rect x="20" y="215" width="52" height="52" fill="#003063"/><text x="46" y="251" fill="#fff">A</text><rect x="78" y="215" width="170" height="52" fill="#fff"/>
+            <rect x="0" y="280" width="52" height="52" fill="#003063"/><text x="26" y="316" fill="#fff">B</text><rect x="58" y="280" width="210" height="52" fill="#fff"/>
+            <rect x="40" y="345" width="52" height="52" fill="#e10019"/><text x="66" y="381" fill="#fff">C</text><rect x="98" y="345" width="160" height="52" fill="#fff"/>
+            <path d="M118 372l12 12 24-26" fill="none" stroke="#003063" stroke-width="7"/>
+            <rect x="10" y="410" width="52" height="52" fill="#003063"/><text x="36" y="446" fill="#fff">D</text><rect x="68" y="410" width="190" height="52" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
       <div class="intro-inner">
-        <h1 class="hk" id="introTitle"></h1>
+        <div class="intro-head"><h1 class="hk" id="introTitle"></h1>
+        <div class="intro-chips" id="introChips" aria-hidden="true"><span>A</span><span>B</span><span class="is-right">C</span><span>D</span></div></div>
         <div class="intro-text">
           <p class="intro-lead" id="introAbout"></p>
           <p class="intro-info" id="introInfo"></p>
@@ -683,9 +698,10 @@ body:has(#introScreen.is-visible) .hh-harbor-footer{margin-top:0}
 #introScreen.intro-card.is-visible{display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-height:0;overflow:hidden}
 :root #introScreen.intro-card,#introScreen.intro-card{background:var(--hh-blau);border:0;border-radius:0;box-shadow:none;color:#fff}
 #introScreen.intro-card::after{display:none}
-.intro-inner{width:100%;max-width:1100px;margin:0 auto;padding:clamp(12px,3vh,40px) 30px clamp(26px,4.5vh,44px)}
+.intro-inner{width:100%;max-width:1100px;margin:0 auto;padding:clamp(10px,2.6vh,40px) 30px clamp(22px,4vh,44px)}
 /* Headline in Kaesten: Hoehe 200 % der Versalhoehe (0,715em), Abstand 25 % */
-.hk{margin:0 0 clamp(12px,2.6vh,28px);display:flex;flex-direction:column;align-items:flex-start;gap:calc(.715em * .25);font-family:"HamburgSans",Arial,"Helvetica Neue",sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:0;text-transform:uppercase;color:var(--hh-dunkelblau)}
+.intro-head{position:relative;margin:0 0 clamp(12px,2.6vh,28px)}
+.hk{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(.715em * .25);font-family:"HamburgSans",Arial,"Helvetica Neue",sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:0;text-transform:uppercase;color:var(--hh-dunkelblau)}
 .hk-line{display:block;background:#fff;height:1.43em;line-height:1.43em;padding:0 calc(.715em * .5);white-space:nowrap;border-radius:0}
 .hk-line:nth-child(2){margin-inline-start:.85em}
 .hk-line:nth-child(3){margin-inline-start:.35em}
@@ -707,6 +723,19 @@ body:has(#introScreen.is-visible) .hh-harbor-footer{margin-top:0}
 /* Stufen, wenn der Platz knapp ist (per Skript gesetzt) */
 .intro-card.is-tight .intro-more-text,.intro-card.is-tight .intro-info{display:none}
 .intro-card.is-tighter .intro-more{display:none}
+/* Peppiger: erste Zeile rot, Quiz-Motiv rechts (A-D-Antwortkaesten mit richtiger Antwort), Button mit rotem Pfeilkasten */
+.hk-line:first-child:not(:only-child){color:var(--hh-rot)}
+.intro-art{display:none;position:absolute;top:50%;transform:translateY(-50%);right:max(30px,calc((100% - 1100px) / 2 + 30px));height:min(76%,470px);aspect-ratio:300/462;pointer-events:none}
+.intro-art svg{display:block;width:100%;height:100%}
+.intro-chips{display:flex;gap:6px;position:absolute;inset-inline-end:0;bottom:0;font-family:"HamburgSans",Arial,sans-serif;font-weight:700;font-size:15px;line-height:1}
+.intro-chips span{display:block;width:28px;height:28px;line-height:28px;text-align:center;background:var(--hh-dunkelblau);color:#fff}
+.intro-chips span.is-right{background:var(--hh-rot)}
+@media(min-width:1000px){.intro-art{display:block}.intro-chips{display:none}.intro-text,.intro-more{max-width:38em}}
+.intro-card.is-noart .intro-chips{display:none}
+.intro-actions .primary{display:inline-flex;align-items:stretch;gap:0;padding:0}
+.intro-actions .primary .btn-label{display:block;padding:clamp(10px,1.6vh,15px) clamp(20px,2.6vw,30px)}
+.intro-actions .primary::after{content:"\2192";display:block;background:var(--hh-rot);color:#fff;padding:0 clamp(14px,1.8vw,20px);display:flex;align-items:center;font-size:1.15em;font-weight:700}
+[dir="rtl"] .intro-actions .primary::after{transform:scaleX(-1)}
 /* Farben fest (Marke Hamburg kennt keinen Dunkelmodus; gleiche Darstellung bei dunkler Geraeteeinstellung) */
 #introScreen .hk{color:var(--hh-dunkelblau)}
 #introScreen .intro-lead,#introScreen .intro-info,#introScreen .intro-note,#introScreen .intro-more-title,#introScreen .intro-more-text,#introScreen .intro-link{color:#fff}
@@ -770,17 +799,20 @@ function setHeadline(el,t){el.textContent='';el.setAttribute('aria-label',t);for
 function fitIntro(){
   const card=$('introScreen');if(!card.classList.contains('is-visible')){document.body.classList.remove('intro-fixed');return}
   const h=$('introTitle'),body=document.body;body.classList.add('intro-fixed');
-  const over=()=>card.scrollHeight>card.clientHeight+1||card.scrollWidth>card.clientWidth+1||h.scrollWidth>h.parentElement.clientWidth+1;
-  const maxFs=Math.min(64,Math.max(26,window.innerWidth*0.085));
-  const steps=[['',1],['',.92],['is-tight',1],['is-tight',.9],['is-tight is-tighter',.9]];
+  const chips=$('introChips');
+  const clash=()=>{if(getComputedStyle(chips).display==='none')return false;const a=chips.getBoundingClientRect(),b=h.lastElementChild.getBoundingClientRect();return a.left<b.right+8&&a.right>b.left-8};
+  const over=()=>card.scrollHeight>card.clientHeight+1||card.scrollWidth>card.clientWidth+1||h.scrollWidth>h.parentElement.clientWidth+1||clash();
+  const maxFs=Math.min(76,Math.max(26,window.innerWidth*0.09));
+  const steps=[['',1],['',.92],['is-tight',1],['is-tight',.9],['is-tight is-tighter',.9],['is-noart is-tight is-tighter',.9]];
   for(const [cls,sc] of steps){
-    card.classList.remove('is-tight','is-tighter');if(cls)cls.split(' ').forEach(c=>card.classList.add(c));
+    card.classList.remove('is-noart','is-tight','is-tighter');if(cls)cls.split(' ').forEach(c=>card.classList.add(c));
     card.style.setProperty('--its',sc);
-    for(let fs=maxFs;fs>=24;fs-=2){h.style.fontSize=fs+'px';if(!over())return}
+    const minFs=(cls===steps[steps.length-1][0])?24:Math.min(40,maxFs*.8);
+    for(let fs=maxFs;fs>=minFs;fs-=2){h.style.fontSize=fs+'px';if(!over())return}
   }
   h.style.fontSize='24px';if(over())body.classList.remove('intro-fixed');
 }
-function renderIntro(){const m=DATA.meta[language];setHeadline($('introTitle'),m.title);$('introAbout').textContent=m.aboutTB;$('introInfo').textContent=m.intro;$('introNote').textContent=m.introNote;$('beginButton').textContent=m.begin;$('introMoreTitle').textContent=m.moreTitle;$('introMoreText').textContent=m.moreText;const il=$('introInfoLink');il.textContent=FOOTER_I18N[language].infoLink;il.href=$('infoPageLink').href;il.lang=DATA.meta[language].tag||language}
+function renderIntro(){const m=DATA.meta[language];setHeadline($('introTitle'),m.title);$('introAbout').textContent=m.aboutTB;$('introInfo').textContent=m.intro;$('introNote').textContent=m.introNote;$('beginButton').innerHTML='<span class="btn-label"></span>';$('beginButton').firstChild.textContent=m.begin;$('introMoreTitle').textContent=m.moreTitle;$('introMoreText').textContent=m.moreText;const il=$('introInfoLink');il.textContent=FOOTER_I18N[language].infoLink;il.href=$('infoPageLink').href;il.lang=DATA.meta[language].tag||language}
 function beginQuiz(){show('quiz');renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
 function setHomeLabels(){const t=DATA.meta[language].home;document.querySelectorAll('.home-btn').forEach(b=>{b.querySelector('.home-label').textContent=t;b.title=t;b.setAttribute('aria-label',t)})}
 function currentScreen(){return Object.keys(screens).find(k=>screens[k].classList.contains('is-visible'))}
